@@ -1,0 +1,109 @@
+START
+
+FUNCTION formatRupiah(n):
+    RETURN "Rp." + n
+END FUNCTION
+
+
+MAIN PROGRAM:
+
+    // Inisialisasi data produk
+    products ← ["Pulpen", "Pensil", "Buku", "Spidol", "Map Plastik", "Penghapus"]
+    prices ← [3000, 2000, 5000, 7000, 4000, 1500]
+
+    // Inisialisasi keranjang
+    cartProduk ← list kosong
+    cartJumlah ← list kosong
+    total ← 0
+
+    DECLARE menu, pilih, jumlah sebagai integer
+
+    LOOP selamanya:
+
+        TAMPILKAN:
+            "=== E-Commerce Alat Tulis Kampus ==="
+            "1. Lihat Produk"
+            "2. Tambah ke Keranjang"
+            "3. Checkout"
+            "4. Keluar"
+
+        INPUT menu
+
+        IF menu < 1 OR menu > 4 THEN
+            TAMPILKAN "Menu tidak valid!"
+            CONTINUE loop
+        END IF
+
+
+        IF menu = 1 THEN
+            TAMPILKAN "Daftar Produk:"
+            FOR i ← 0 TO panjang(products)-1 DO
+                TAMPILKAN nomor produk, nama produk, harga (formatRupiah)
+            END FOR
+
+
+        ELSE IF menu = 2 THEN
+            LOOP:
+                TAMPILKAN daftar produk
+                INPUT pilih (nomor produk)
+
+                IF pilih tidak valid THEN
+                    TAMPILKAN "Input salah!"
+                    CONTINUE loop
+                END IF
+
+                INPUT jumlah barang
+
+                IF jumlah < 1 THEN
+                    TAMPILKAN "Jumlah tidak valid!"
+                    CONTINUE loop
+                END IF
+
+                TAMBAHKAN products[pilih-1] ke cartProduk
+                TAMBAHKAN jumlah ke cartJumlah
+                total ← total + (prices[pilih-1] × jumlah)
+
+                TAMPILKAN "Produk berhasil ditambahkan"
+                BREAK loop
+            END LOOP
+
+
+        ELSE IF menu = 3 THEN
+            TAMPILKAN "STRUK PEMBELIAN"
+
+            IF cartProduk kosong THEN
+                TAMPILKAN "Keranjang kosong"
+            ELSE
+                TAMPILKAN header struk
+
+                FOR setiap index i pada cartProduk DO
+                    cari index produk berdasarkan nama
+                    subtotal ← harga produk × cartJumlah[i]
+                    TAMPILKAN nama produk, jumlah, subtotal (formatRupiah)
+                END FOR
+
+                TAMPILKAN "TOTAL BELANJA" dan total (formatRupiah)
+                TAMPILKAN "Terima kasih telah berbelanja"
+            END IF
+
+
+        ELSE IF menu = 4 THEN
+            TAMPILKAN "Terima kasih sudah menggunakan aplikasi!"
+            BREAK loop utama
+        END IF
+
+    END LOOP
+
+END PROGRAM
+
+
+FUNCTION getIndex(arr, target):
+    FOR i ← 0 TO panjang(arr)-1 DO
+        IF arr[i] = target THEN
+            RETURN i
+        END IF
+    END FOR
+    RETURN -1
+END FUNCTION
+
+END
